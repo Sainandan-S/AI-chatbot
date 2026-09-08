@@ -1,0 +1,179 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatBot Login</title>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg,#0f172a,#1d4ed8,#38bdf8);
+        }
+
+        .login-container{
+            width: 360px;
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(12px);
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            text-align: center;
+            color: white;
+        }
+
+        .logo{
+            width: 110px;
+            margin-bottom: 10px;
+        }
+
+        h2{
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+
+        .input-box{
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-box label{
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+
+        .input-box input{
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .login-btn{
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: #00c6ff;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover{
+            background: #0072ff;
+        }
+
+        .extra-links{
+            margin-top: 18px;
+            font-size: 14px;
+        }
+
+        .extra-links a{
+            color: #00c6ff;
+            text-decoration: none;
+        }
+         body{
+        padding:15px;
+        min-height:100vh;
+    }
+
+    .login-container{
+        width:100%;
+        max-width:420px;
+        padding:25px 20px;
+        margin:auto;
+    }
+
+    .login-container h1,
+    .login-container h2{
+        font-size:26px;
+    }
+
+    .login-container input{
+        width:100%;
+        padding:13px;
+        font-size:15px;
+    }
+
+    .login-container button{
+        width:100%;
+        padding:13px;
+        font-size:15px;
+    }
+
+    .login-container a{
+        font-size:14px;
+    }
+}
+
+@media (max-width:400px){
+
+    body{
+        padding:10px;
+    }
+
+    .login-container{
+        padding:20px 15px;
+    }
+
+    .login-container h1,
+    .login-container h2{
+        font-size:23px;
+    }
+
+}
+        
+    </style>
+
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        
+        <img src="{{ url_for('static',filename='chatbot.png')}}" class="logo">
+        <h2>Login</h2>
+
+        <form action="/login" method="POST">
+
+            <div class="input-box">
+                <label>Username</label>
+                <input type="text" name="username" required>
+            </div>
+
+            <div class="input-box">
+                <label>Password</label>
+                <input type="password" name="password" required>
+            </div>
+
+            <button type="submit" class="login-btn">
+                Login
+            </button>
+
+        </form>
+
+        <div class="extra-links">
+            Forgot Password?
+            <a href="/forgot_password">Click Here</a>
+        </div>
+
+    </div>
+    
+</body>
+</html>

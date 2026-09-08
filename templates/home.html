@@ -1,0 +1,264 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatBot Home Page</title>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            display: flex;
+            height: 100vh;
+            background: linear-gradient(135deg,#0f172a,#1e3a8a,#2563eb);
+            color: white;
+        }
+
+        /* Sidebar */
+
+        .sidebar{
+            width: 250px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 5px 0 15px rgba(0,0,0,0.3);
+        }
+
+        .logo{
+            width: 110px;
+            margin-bottom: 15px;
+        }
+
+        .sidebar h2{
+            margin-bottom: 40px;
+        }
+
+        .menu-btn{
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 20px;
+            border: none;
+            border-radius: 12px;
+            background: #00c6ff;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .menu-btn:hover{
+            background: #0072ff;
+            transform: scale(1.03);
+        }
+
+        /* Main Content */
+
+        .main-content{
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .main-content h1{
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .main-content p{
+            font-size: 18px;
+            max-width: 600px;
+            line-height: 1.6;
+            color: #dbeafe;
+        }
+
+        .chat-box{
+            margin-top: 40px;
+            width: 70%;
+            max-width: 700px;
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 18px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .chat-box input{
+            width: 80%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .send-btn{
+            padding: 14px 20px;
+            border: none;
+            border-radius: 10px;
+            background: #00c6ff;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            margin-left: 10px;
+            transition: 0.3s;
+        }
+
+        .send-btn:hover{
+            background: #0072ff;
+        }
+        @media (max-width: 768px){
+
+    body{
+        height:auto;
+        min-height:100vh;
+        flex-direction:column;
+    }
+
+    .sidebar{
+        width:100%;
+        min-height:auto;
+        padding:15px;
+        flex-direction:column;
+    }
+
+    .logo{
+        width:75px;
+        margin-bottom:8px;
+    }
+
+    .sidebar h2{
+        margin-bottom:20px;
+        font-size:22px;
+    }
+
+    .menu-btn{
+        width:100%;
+        max-width:400px;
+        padding:12px;
+        margin-bottom:10px;
+        font-size:14px;
+    }
+
+    .main-content{
+        width:100%;
+        padding:25px 15px;
+    }
+
+    .main-content h1{
+        font-size:32px;
+    }
+
+    .main-content p{
+        font-size:15px;
+        line-height:1.5;
+    }
+
+    .chat-box{
+        width:100%;
+        max-width:500px;
+        margin-top:25px;
+        padding:15px;
+    }
+
+    .chat-box input{
+        width:100%;
+        margin-bottom:10px;
+    }
+
+    .send-btn{
+        width:100%;
+        margin-left:0;
+    }
+}
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="sidebar">
+
+        
+        <img src="{{ url_for('static',filename='chatbot.png')}}" class="logo">
+
+        <h2>ChatBot</h2>
+
+        <a href="/account">
+        <button class="menu-btn">👤 Account Details</button>
+        </a>
+
+        <a href="/history">
+        <button class="menu-btn">🕘 History</button>
+        </a>
+
+        <a href="/conversations">
+        <button class="menu-btn">💬 My Chats</button>
+        </a>
+
+        <a href="/logout">
+        <button class="menu-btn">logout</button>
+        </a>
+
+        <a href="/delete_account_page">
+        <button class="menu-btn"> 🗑️ Delete Account</button>
+        </a>
+
+
+    </div>
+
+    
+    <div class="main-content">
+
+        <h1>Welcome to ChatBot</h1>
+
+        <p>
+            Your smart AI assistant for chatting, answering questions,
+            and helping you with daily tasks.
+        </p>
+
+        <div class="chat-box">
+
+            <input type="text" id="message" placeholder="Type your message here...">
+
+            <button class="send-btn" onclick="startChat()">Send</button>
+
+        </div>
+
+    </div>
+    <script>
+    function startChat(){
+        let message = document.getElementById("message").value;
+
+        if(message.trim() == ""){
+            return;
+        }
+
+        fetch("/new_chat")
+        .then(response => response.text())
+        .then(() => {
+
+            sessionStorage.setItem("firstMessage", message);
+
+            window.location.href = "/chat";
+
+        });
+
+}
+</script>
+
+</body>
+</html>

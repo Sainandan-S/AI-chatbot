@@ -1,0 +1,159 @@
+<html>
+<head>
+    <title>Chat History</title>
+
+    <style>
+
+        body{
+            margin:0;
+            font-family:Arial;
+            background:linear-gradient(135deg,#0f172a,#1e3a8a,#2563eb);
+            color:white;
+        }
+
+        h1{
+            text-align:center;
+            padding:25px;
+        }
+
+        .history-box{
+            width:80%;
+            max-width:800px;
+            margin:auto;
+        }
+
+        .chat{
+            background:rgba(255,255,255,0.12);
+            padding:20px;
+            border-radius:15px;
+            margin-bottom:20px;
+        }
+
+        .user{
+            color:#00ffcc;
+            font-weight:bold;
+        }
+
+        .bot{
+            margin-top:10px;
+            color:#ffffff;
+        }
+
+        .back{
+            display:block;
+            width:220px;
+            margin:30px auto;
+            text-align:center;
+            padding:14px;
+            background:#00c6ff;
+            color:white;
+            text-decoration:none;
+            border-radius:10px;
+        }
+        .clear-btn{
+            background:#ff4d4d;
+            color:white;
+            padding:12px 20px;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+            margin-bottom:20px;
+            font-size:16px;
+
+        }
+        .clear-btn:hover{
+            background:#cc0000;
+        }
+         body{
+        padding:15px;
+        min-height:100vh;
+        height:auto;
+    }
+
+    h2{
+        font-size:24px;
+        margin-bottom:15px;
+    }
+
+    .history-container{
+        width:100%;
+        max-width:600px;
+        margin:auto;
+    }
+
+    .chat{
+        width:100%;
+        padding:12px;
+        margin:10px 0;
+        word-wrap:break-word;
+        overflow-wrap:break-word;
+    }
+
+    button{
+        max-width:100%;
+    }
+}
+
+@media (max-width:400px){
+
+    body{
+        padding:10px;
+    }
+
+    h2{
+        font-size:21px;
+    }
+
+    .chat{
+        padding:10px;
+        font-size:14px;
+    }
+}
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>Chat History</h1>
+<form action="/clear_history" method="POST" onsubmit="return confirm('Are you sure you want to delete all chat history?');">
+    <button type="submit" class="clear-btn">clear history</button>
+</form>    
+
+
+<div class="chat-history">
+
+{% for chat in chats %}
+
+<div class="chat">
+<h2>Chat History</h2>
+
+{% for chat in chats %}
+<div class="chat-box">
+    <p><strong>You:</strong> {{ chat.user_message }}</p>
+    <p><strong>Bot:</strong> {{ chat.bot_reply }}</p>
+</div>
+<br>
+{% endfor %}    
+
+<p class="user">
+You: {{ chat.user }}
+</p>
+
+<p class="bot">
+Bot: {{ chat.bot }}
+</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<a href="/home" class="back">
+⬅️ Back to Home
+</a>
+
+</body>
+</html>

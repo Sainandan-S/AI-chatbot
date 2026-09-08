@@ -1,0 +1,124 @@
+<html>
+<head>
+    <title>My Chats</title>
+
+    <style>
+
+        body{
+            margin:0;
+            font-family:Arial,Helvetica,sans-serif;
+            background:#0f172a;
+            color:white;
+        }
+
+        .container{
+            width:80%;
+            margin:auto;
+            margin-top:40px;
+        }
+
+        h2{
+            text-align:center;
+        }
+
+        .new-chat{
+            display:inline-block;
+            padding:12px 20px;
+            background:#2563eb;
+            color:white;
+            text-decoration:none;
+            border-radius:10px;
+            margin-bottom:20px;
+        }
+
+        .chat-card{
+            background:#1e293b;
+            padding:15px;
+            margin:12px 0;
+            border-radius:10px;
+            transition:.3s;
+        }
+
+        .chat-card:hover{
+            background:#334155;
+        }
+
+        .chat-card a{
+            text-decoration:none;
+            color:white;
+            font-size:18px;
+        }
+        body{
+        padding:15px;
+        min-height:100vh;
+        height:auto;
+    }
+
+    h2{
+        font-size:24px;
+        margin-bottom:15px;
+    }
+
+    a{
+        max-width:100%;
+    }
+
+    .chat-card{
+        width:100%;
+        padding:15px;
+        margin:10px 0;
+        font-size:15px;
+        word-break:break-word;
+    }
+
+    button{
+        max-width:100%;
+    }
+}
+
+@media (max-width:400px){
+
+    body{
+        padding:10px;
+    }
+
+    h2{
+        font-size:21px;
+    }
+
+    .chat-card{
+        padding:12px;
+        font-size:14px;
+    }
+}
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>My Conversations</h2>
+
+<a href="/new_chat" class="new-chat">
+➕ New Chat
+</a>
+
+{% for chat in chats %}
+
+<div class="chat-card">
+
+<a href="/chat/{{ chat._id }}">
+💬 {{ chat.title }}
+</a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>

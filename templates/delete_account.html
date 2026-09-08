@@ -1,0 +1,53 @@
+<html>
+<head>
+    <title>Delete Account</title>
+    <style>
+         body{
+        padding:15px;
+        min-height:100vh;
+        height:auto;
+    }
+
+    .container{
+        width:100%;
+        max-width:420px;
+        padding:25px 20px;
+        margin:auto;
+    }
+
+    input{
+        width:100%;
+        padding:13px;
+        font-size:15px;
+    }
+
+    button{
+        width:100%;
+        padding:13px;
+    }
+
+    </style>
+</head>
+<body>
+
+<h2>Delete Account</h2>
+
+<p style="color:red;">
+This action is permanent. Please enter your password to continue.
+</p>
+
+<form action="/delete_account" method="POST">
+
+    <label>Password</label><br>
+    <input type="password" name="password" required>
+
+    <br><br>
+
+    <button type="submit" style="background:red;color:white;padding:10px 20px;">
+        Delete My Account
+    </button>
+
+</form>
+
+</body>
+</html>
