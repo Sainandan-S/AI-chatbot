@@ -24,7 +24,6 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 app_secret=os.getenv("SECRET_KEY")
 EMAIL_PASSWORD=os.getenv("EMAIL_PASSWORD")
 genai.configure(api_key=GEMINI_API_KEY)
-    
 model=genai.GenerativeModel("gemini-3.6-flash")
 
 app = Flask(__name__)

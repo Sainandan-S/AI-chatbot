@@ -631,6 +631,11 @@ function sendMessage(){
         formData.append("file",file);
 
     }
+    document.getElementById("message").value = "";
+
+    document.getElementById("file").value = "";
+
+    document.getElementById("filePreview").innerHTML = "";
 
     let chatBox=document.getElementById("chat-box");
 
@@ -700,12 +705,6 @@ function sendMessage(){
         wordLink.style.fontWeight = "bold";
 
         chatBox.appendChild(wordLink);
-
-        document.getElementById("message").value="";
-
-        document.getElementById("file").value="";
-
-        document.getElementById("filePreview").innerHTML="";
 
         chatBox.scrollTop=chatBox.scrollHeight;
 
